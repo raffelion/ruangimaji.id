@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#091224" />
+  <title>Kirim Ide Cerita — ruangimaji.id</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#091224; --card:rgba(255,255,255,.055); --border:rgba(166,183,212,.2); --gold:#ffd21f; --blue:#58a6ff; --text:#f3f6fc; --muted:#a6b7d4; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:38px 18px 54px; color:var(--text); font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:radial-gradient(circle at 50% 0%,#1b365d 0%,var(--bg) 65%); }
+    .wrap { width:100%; max-width:520px; margin:0 auto; }
+    header { text-align:center; margin-bottom:24px; }
+    .mark { width:68px; height:68px; margin:0 auto 12px; display:grid; place-items:center; border:2px solid var(--gold); border-radius:50%; box-shadow:0 0 24px rgba(255,210,31,.2); overflow:hidden; }
+    .mark img { width:100%; height:100%; object-fit:cover; }
+    h1 { margin:0; font-size:1.45rem; letter-spacing:-.03em; } h1 span { color:var(--gold); }
+    .intro { max-width:420px; margin:8px auto 0; color:var(--muted); font-size:.9rem; line-height:1.6; }
+    .panel { padding:22px; border:1px solid var(--border); border-radius:18px; background:rgba(15,29,58,.76); box-shadow:0 16px 48px rgba(0,0,0,.18); }
+    .eyebrow { margin:0 0 6px; color:var(--gold); font-size:.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    h2 { margin:0 0 18px; font-size:1.15rem; }
+    .field { margin:0 0 15px; }
+    label { display:block; margin-bottom:7px; font-size:.86rem; font-weight:700; }
+    .optional { color:var(--muted); font-size:.76rem; font-weight:500; }
+    input,select,textarea { width:100%; border:1px solid rgba(166,183,212,.25); border-radius:11px; padding:12px 13px; outline:none; color:var(--text); background:rgba(4,12,27,.62); font:inherit; font-size:.9rem; }
+    input::placeholder,textarea::placeholder { color:#7485a2; }
+    input:focus,select:focus,textarea:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(255,210,31,.1); }
+    select option { color:var(--text); background:#101e37; }
+    textarea { min-height:150px; resize:vertical; line-height:1.55; }
+    .hint { margin:6px 0 0; color:var(--muted); font-size:.75rem; line-height:1.5; }
+    .check { display:flex; align-items:flex-start; gap:10px; margin:17px 0; color:var(--muted); font-size:.78rem; line-height:1.5; }
+    .check input { width:16px; height:16px; flex:0 0 auto; margin:2px 0 0; accent-color:var(--gold); }
+    .radio-group { display:grid; gap:10px; margin-top:9px; }
+    .radio-option { display:flex; align-items:center; gap:10px; width:fit-content; margin:0; color:var(--muted); font-size:.86rem; font-weight:500; cursor:pointer; }
+    .radio-option input { appearance:none; width:19px; height:19px; flex:0 0 19px; margin:0; padding:0; border:2px solid #8292aa; border-radius:50%; background:transparent; cursor:pointer; }
+    .radio-option input:checked { border-color:#35d07f; background:#35d07f; box-shadow:inset 0 0 0 4px #101e37; }
+    .radio-option input:focus-visible { outline:3px solid rgba(53,208,127,.28); outline-offset:2px; }
+    button { width:100%; display:flex; justify-content:center; align-items:center; gap:8px; border:1px solid rgba(255,210,31,.55); border-radius:12px; padding:14px 18px; color:var(--text); background:linear-gradient(135deg,rgba(255,210,31,.2),rgba(88,166,255,.16)); font:inherit; font-weight:800; cursor:pointer; transition:transform .15s,border-color .15s; }
+    button:hover { transform:translateY(-1px); border-color:var(--gold); } button:disabled { opacity:.65; cursor:wait; transform:none; }
+    .status { display:none; margin:14px 0 0; padding:12px 13px; border-radius:10px; font-size:.84rem; line-height:1.5; }
+    .status.show { display:block; } .status.ok { color:#c5f5d2; border:1px solid rgba(91,211,128,.35); background:rgba(28,112,57,.18); } .status.err { color:#ffd0d0; border:1px solid rgba(255,115,115,.35); background:rgba(145,36,36,.18); }
+    .back { display:block; width:max-content; margin:18px auto 0; color:var(--muted); font-size:.84rem; text-decoration:none; } .back:hover { color:var(--gold); }
+    footer { margin-top:26px; color:#6e81a3; font-size:.75rem; text-align:center; }
+    .trap { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+    @media(max-width:420px) { body { padding:26px 14px 40px; } .panel { padding:18px 15px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="mark"><img src="../ruangimaji_id_avatar_portal_gliter.jpg" alt="" /></div>
+      <h1>ruangimaji<span>.id</span></h1>
+      <p class="intro">Punya ide cerita yang seru? Ceritakan di sini. Ide terpilih bisa kami kembangkan menjadi naskah dan video animasi, dengan kredit untuk kamu.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="form-title">
+      <p class="eyebrow">💡 Berbagi ide cerita</p>
+      <h2 id="form-title">Form Pengiriman Cerita</h2>
+      <form id="idea-form">
+        <label class="trap" aria-hidden="true">Jangan isi kolom ini<input name="_honey" tabindex="-1" autocomplete="off" /></label>
+        <input type="hidden" name="_subject" value="Ide cerita baru — ruangimaji.id" />
+        <div class="field">
+          <label for="name">Nama panggilan</label>
+          <input id="name" name="Nama" type="text" maxlength="80" placeholder="Nama yang ingin dicantumkan" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="social">Akun TikTok / Instagram</label>
+          <input id="social" name="Akun TikTok atau Instagram" type="text" maxlength="100" placeholder="Contoh: @namakamu" required />
+          <p class="hint">Akun ini digunakan sebagai kredit pemilik ide. Kamu bisa memilih apakah akun ingin ditampilkan di postingan.</p>
+        </div>
+        <div class="field">
+          <label for="account-visibility">Tampilkan akun di postingan?</label>
+          <div class="radio-group" role="radiogroup" aria-labelledby="account-visibility">
+            <label class="radio-option"><input type="radio" name="Preferensi akun di postingan" value="Tampilkan akun" required /> Ya, tampilkan akun saya</label>
+            <label class="radio-option"><input type="radio" name="Preferensi akun di postingan" value="Sembunyikan akun" /> Tidak, sembunyikan akun saya</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="title">Judul sementara cerita</label>
+          <input id="title" name="Judul cerita" type="text" maxlength="120" placeholder="Boleh diisi judul sementara" required />
+        </div>
+        <div class="field">
+          <label for="genre">Genre <span class="optional">(opsional)</span></label>
+          <input id="genre" name="Genre" type="text" maxlength="80" placeholder="Ketik genre cerita, misalnya misteri atau fantasi" />
+        </div>
+        <div class="field">
+          <label for="story">Ide / premis cerita</label>
+          <textarea id="story" name="Ide atau premis cerita" minlength="20" maxlength="5000" placeholder="Ceritakan tokoh, masalah yang dihadapi, dan arah cerita. Boleh singkat atau rinci." required></textarea>
+          <p class="hint">Minimal 20 karakter. Jangan kirim informasi pribadi yang sensitif.</p>
+        </div>
+        <label class="check"><input type="checkbox" name="Persetujuan" value="Setuju" required /><span>Saya mengirim ide ini secara sukarela dan mengizinkan ruangimaji.id menghubungi saya terkait pengembangan cerita. Kredit nama/akun akan mengikuti konfirmasi dengan pengirim.</span></label>
+        <button id="submit-button" type="submit"><span>Kirim Ide Cerita</span><span aria-hidden="true">→</span></button>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+    <a class="back" href="../">← Kembali ke halaman utama</a>
+    <footer>© 2026 ruangimaji.id</footer>
+  </main>
+  <script>
+    const form = document.getElementById('idea-form');
+    const button = document.getElementById('submit-button');
+    const statusBox = document.getElementById('status');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      button.disabled = true;
+      button.querySelector('span').textContent = 'Mengirim…';
+      statusBox.className = 'status';
+      statusBox.textContent = '';
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/imajiruang.id@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const result = await response.json();
+        if (!response.ok || result.success === false || result.success === 'false') throw new Error(result.message || 'Pengiriman gagal.');
+        form.reset();
+        statusBox.className = 'status show ok';
+        statusBox.textContent = 'Makasih! Ide kamu berhasil dikirim. Kalau ini pengiriman pertama, pemilik email perlu mengonfirmasi aktivasi FormSubmit terlebih dahulu.';
+      } catch (error) {
+        statusBox.className = 'status show err';
+        statusBox.textContent = 'Belum berhasil mengirim. Coba lagi beberapa saat atau hubungi kami lewat kanal resmi.';
+      } finally {
+        button.disabled = false;
+        button.querySelector('span').textContent = 'Kirim Ide Cerita';
+      }
+    });
+  </script>
+</body>
+</html>
