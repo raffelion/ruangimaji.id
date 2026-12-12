@@ -1,124 +1,256 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ruangimaji.id — Kirim Ide & Dukung Kreator</title>
-  <link rel="icon" type="image/jpeg" href="ruangimaji_id_avatar_portal_gliter.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #091224;
-      --card: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.12);
-      --gold: #ffd21f;
-      --blue: #58a6ff;
-      --text: #f3f6fc;
-      --muted: #a6b7d4;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #1b365d 0%, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 36px 18px 60px;
-    }
-    .wrap { width: 100%; max-width: 460px; }
-    .profile { text-align: center; margin-bottom: 26px; }
-    .avatar {
-      width: 96px; height: 96px; border-radius: 50%;
-      border: 3px solid var(--gold);
-      object-fit: cover;
-      box-shadow: 0 0 28px rgba(255, 210, 31, 0.25);
-      margin-bottom: 12px;
-    }
-    h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
-    h1 span { color: var(--gold); }
-    .bio { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin-top: 6px; }
-    .section-title {
-      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--gold); font-weight: 800; margin: 22px 0 10px;
-    }
-    .btn {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 15px 18px; margin-bottom: 11px;
-      color: var(--text); text-decoration: none;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .btn:hover { transform: translateY(-2px); border-color: var(--gold); background: rgba(255,255,255,0.1); }
-    .btn.primary { background: linear-gradient(135deg, rgba(255,210,31,0.18), rgba(88,166,255,0.14)); border-color: rgba(255,210,31,0.5); }
-    .btn-title { font-weight: 700; font-size: 0.98rem; display: block; }
-    .btn-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; display: block; }
-    .guide {
-      background: rgba(15, 29, 58, 0.75); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px 18px; font-size: 0.86rem; line-height: 1.6; color: var(--muted);
-    }
-    .guide strong { color: var(--text); }
-    .guide ol { padding-left: 18px; margin-top: 6px; }
-    footer { text-align: center; margin-top: 28px; font-size: 0.78rem; color: #6e81a3; }
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <div class="profile">
-      <!-- Ganti src dengan link gambar avatar jika sudah di-upload -->
-      <img class="avatar" src="ruangimaji_id_avatar_portal_gliter.jpg" alt="ruangimaji.id" />
-      <h1>ruangimaji<span>.id</span></h1>
-      <p class="bio">Hai! Gw kreator di balik cerita-cerita visual di ruangimaji.id. Punya ide cerita seru atau mau dukung karya berikutnya? Cek di bawah! ✨</p>
-    </div>
-
-    <div class="section-title">💡 Berbagi Ide Cerita</div>
-    <!-- Ganti href dengan link Google Form / Typeform kamu -->
-    <a class="btn primary" href="kirim-ide/" target="_blank" rel="noopener">
-      <div>
-        <span class="btn-title">Kirim Ide / Premis Ceritamu</span>
-        <span class="btn-sub">Ide terpilih akan dibuatkan naskah & animasinya (+ kredit nama kamu!)</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ruangimaji.id — Kirim Ide & Dukung Kreator</title>
+    <link rel="icon" type="image/png" href="ruangimaji_favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #091224;
+        --card: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.12);
+        --gold: #ffd21f;
+        --blue: #58a6ff;
+        --text: #f3f6fc;
+        --muted: #a6b7d4;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        background: radial-gradient(
+          circle at 50% 0%,
+          #1b365d 0%,
+          var(--bg) 65%
+        );
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 36px 18px 60px;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 460px;
+      }
+      .profile {
+        text-align: center;
+        margin-bottom: 26px;
+      }
+      .avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        border: 3px solid var(--gold);
+        object-fit: cover;
+        box-shadow: 0 0 28px rgba(255, 210, 31, 0.25);
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      h1 span {
+        color: var(--gold);
+      }
+      .bio {
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.5;
+        margin-top: 6px;
+      }
+      .section-title {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--gold);
+        font-weight: 800;
+        margin: 22px 0 10px;
+      }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 15px 18px;
+        margin-bottom: 11px;
+        color: var(--text);
+        text-decoration: none;
+        transition:
+          transform 0.15s,
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--gold);
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .btn.primary {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 210, 31, 0.18),
+          rgba(88, 166, 255, 0.14)
+        );
+        border-color: rgba(255, 210, 31, 0.5);
+      }
+      .btn-title {
+        font-weight: 700;
+        font-size: 0.98rem;
+        display: block;
+      }
+      .btn-sub {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 2px;
+        display: block;
+      }
+      .guide {
+        background: rgba(15, 29, 58, 0.75);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        font-size: 0.86rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .guide strong {
+        color: var(--text);
+      }
+      .guide ol {
+        padding-left: 18px;
+        margin-top: 6px;
+      }
+      footer {
+        text-align: center;
+        margin-top: 28px;
+        font-size: 0.78rem;
+        color: #6e81a3;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="profile">
+        <!-- Ganti src dengan link gambar avatar jika sudah di-upload -->
+        <img
+          class="avatar"
+          src="ruangimaji_id_avatar_portal_gliter.jpg"
+          alt="ruangimaji.id"
+        />
+        <h1>ruangimaji<span>.id</span></h1>
+        <p class="bio">
+          Hai! Gw kreator di balik cerita-cerita visual di ruangimaji.id. Punya
+          ide cerita seru atau mau dukung karya berikutnya? Cek di bawah! ✨
+        </p>
       </div>
-      <span>→</span>
-    </a>
 
-    <div class="guide">
-      <strong>Cara Mengirim Ide Cerita:</strong>
-      <ol>
-        <li>Tulis ide/garis besar ceritanya secara singkat atau rinci (bebas genre: drama, misteri, <em>plot twist</em>, dll).</li>
-        <li>Sertakan nama akun TikTok/Instagram kamu untuk dicantumkan sebagai pemilik ide.</li>
-        <li>Kalau idemu cocok, bakal diolah jadi naskah & video animasi 3D!</li>
-        <li>Kami juga akan melakukan konfirmasi terhadap naskah kepada pengirim, setelah approve maka akan kami lanjutkan ke proses produksi, jika tanpa konfirmasi dalam waktu 1 jam, tetap akan kami lanjut ke tahap produksi!</li>
-      </ol>
-    </div>
+      <div class="section-title">💡 Berbagi Ide Cerita</div>
+      <!-- Ganti href dengan link Google Form / Typeform kamu -->
+      <a
+        class="btn primary"
+        href="kirim-ide/"
+        target="_blank"
+        rel="noopener"
+      >
+        <div>
+          <span class="btn-title">Kirim Ide / Premis Ceritamu</span>
+          <span class="btn-sub"
+            >Ide terpilih akan dibuatkan naskah & animasinya (+ kredit nama
+            kamu!)</span
+          >
+        </div>
+        <span>→</span>
+      </a>
 
-    <div class="section-title">☕ Dukung Kreator</div>
-    <!-- Ganti href dengan link Saweria / Trakteer / Sociabuzz kamu -->
-    <a class="btn" href="https://saweria.co/officialruangimaji" target="_blank">
-      <div>
-        <span class="btn-title">Donate via Saweria / Trakteer</span>
-        <span class="btn-sub">Bisa sekalian titip pesan atau request ide cerita lewat donasi</span>
+      <div class="guide">
+        <strong>Cara Mengirim Ide Cerita:</strong>
+        <ol>
+          <li>
+            Tulis ide/garis besar ceritanya secara singkat atau rinci (bebas
+            genre: drama, misteri, <em>plot twist</em>, dll).
+          </li>
+          <li>
+            Sertakan nama akun TikTok/Instagram kamu untuk dicantumkan sebagai
+            pemilik ide.
+          </li>
+          <li>
+            Kalau idemu cocok, bakal diolah jadi naskah & video animasi 3D!
+          </li>
+          <li>
+            Kami juga akan melakukan konfirmasi terhadap naskah kepada pengirim,
+            setelah approve maka akan kami lanjutkan ke proses produksi, jika
+            tanpa konfirmasi dalam waktu 1 jam, tetap akan kami lanjut ke tahap
+            produksi!
+          </li>
+        </ol>
       </div>
-      <span>→</span>
-    </a>
 
-    <div class="section-title">🎬 Kanal Resmi</div>
-    <a class="btn" href="https://www.youtube.com/@ruangimaji-official" target="_blank">
-      <div>
-        <span class="btn-title">YouTube — @ruangimaji-official</span>
-        <span class="btn-sub">YouTube Kami</span>
-      </div>
-      <span>→</span>
-    </a>
-    <a class="btn" href="https://www.tiktok.com/@officialruangimaji.id" target="_blank">
-      <div>
-        <span class="btn-title">TikTok — @officialruangimaji.id</span>
-        <span class="btn-sub">Cek TikTok Kami Juga</span>
-      </div>
-      <span>→</span>
-    </a>
+      <div class="section-title">☕ Dukung Kreator</div>
+      <!-- Ganti href dengan link Saweria / Trakteer / Sociabuzz kamu -->
+      <a
+        class="btn"
+        href="https://saweria.co/officialruangimaji"
+        target="_blank"
+      >
+        <div>
+          <span class="btn-title">Donate via Saweria</span>
+          <span class="btn-sub"
+            >Bisa sekalian titip pesan atau request ide cerita lewat
+            donasi</span
+          >
+        </div>
+        <span>→</span>
+      </a>
+      <a
+        class="btn"
+        href="https://saweria.co/officialruangimaji/toko-top-up"
+        target="_blank"
+      >
+        <div>
+          <span class="btn-title">Top Up Game??</span>
+          <span class="btn-sub">Disini aja :)</span>
+        </div>
+        <span>→</span>
+      </a>
 
-    <footer>© 2026 ruangimaji.id</footer>
-  </main>
-</body>
+      <div class="section-title">🎬 Kanal Resmi</div>
+      <a
+        class="btn"
+        href="https://www.youtube.com/@ruangimaji-official"
+        target="_blank"
+      >
+        <div>
+          <span class="btn-title">YouTube — @ruangimaji-official</span>
+          <span class="btn-sub">YouTube Kami</span>
+        </div>
+        <span>→</span>
+      </a>
+      <a
+        class="btn"
+        href="https://www.tiktok.com/@officialruangimaji.id"
+        target="_blank"
+      >
+        <div>
+          <span class="btn-title">TikTok — @officialruangimaji.id</span>
+          <span class="btn-sub">Cek TikTok Kami Juga</span>
+        </div>
+        <span>→</span>
+      </a>
+
+      <footer>© 2026 ruangimaji.id</footer>
+    </main>
+  </body>
 </html>
