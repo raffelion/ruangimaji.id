@@ -58,9 +58,11 @@
     <section class="panel" aria-labelledby="form-title">
       <p class="eyebrow">💡 Berbagi ide cerita</p>
       <h2 id="form-title">Form Pengiriman Cerita</h2>
-      <form id="idea-form">
+      <form id="idea-form" action="https://formsubmit.co/imajiruang.id@gmail.com" method="POST">
         <label class="trap" aria-hidden="true">Jangan isi kolom ini<input name="_honey" tabindex="-1" autocomplete="off" /></label>
         <input type="hidden" name="_subject" value="Ide cerita baru — ruangimaji.id" />
+        <input type="hidden" name="_next" value="https://ruangimaji.my.id/terkirim/" />
+        <input type="hidden" name="_url" value="https://ruangimaji.my.id/kirim-ide/" />
         <div class="field">
           <label for="name">Nama panggilan</label>
           <input id="name" name="Nama" type="text" maxlength="80" placeholder="Nama yang ingin dicantumkan" autocomplete="name" required />
@@ -92,43 +94,10 @@
         </div>
         <label class="check"><input type="checkbox" name="Persetujuan" value="Setuju" required /><span>Saya mengirim ide ini secara sukarela dan mengizinkan ruangimaji.id menghubungi saya terkait pengembangan cerita. Kredit nama/akun akan mengikuti konfirmasi dengan pengirim.</span></label>
         <button id="submit-button" type="submit"><span>Kirim Ide Cerita</span><span aria-hidden="true">→</span></button>
-        <div id="status" class="status" role="status" aria-live="polite"></div>
       </form>
     </section>
     <a class="back" href="../">← Kembali ke halaman utama</a>
     <footer>© 2026 ruangimaji.id</footer>
   </main>
-  <script>
-    const form = document.getElementById('idea-form');
-    const button = document.getElementById('submit-button');
-    const statusBox = document.getElementById('status');
-
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      button.disabled = true;
-      button.querySelector('span').textContent = 'Mengirim…';
-      statusBox.className = 'status';
-      statusBox.textContent = '';
-      try {
-        const response = await fetch('https://formsubmit.co/ajax/imajiruang.id@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form)))
-        });
-        const result = await response.json();
-        if (!response.ok || result.success === false || result.success === 'false') throw new Error(result.message || 'Pengiriman gagal.');
-        form.reset();
-        statusBox.className = 'status show ok';
-        statusBox.textContent = 'Makasih! Ide kamu berhasil dikirim. Kalau ini pengiriman pertama, pemilik email perlu mengonfirmasi aktivasi FormSubmit terlebih dahulu.';
-      } catch (error) {
-        statusBox.className = 'status show err';
-        statusBox.textContent = 'Belum berhasil mengirim. Coba lagi beberapa saat atau hubungi kami lewat kanal resmi.';
-      } finally {
-        button.disabled = false;
-        button.querySelector('span').textContent = 'Kirim Ide Cerita';
-      }
-    });
-  </script>
 </body>
 </html>
